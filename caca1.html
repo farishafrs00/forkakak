@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Kakak</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="caca1.css">
+</head>
+<body>
+  <!-- Floating hearts in the background -->
+  <div class="floating-hearts">
+    <div class="heart"><i class="fas fa-heart"></i></div>
+    <div class="heart"><i class="fas fa-heart"></i></div>
+    <div class="heart"><i class="fas fa-heart"></i></div>
+    <div class="heart"><i class="fas fa-heart"></i></div>
+    <div class="heart"><i class="fas fa-heart"></i></div>
+  </div>
+
+  <!-- Letter Envelope Screen -->
+  <div class="envelope-screen active">
+    <div class="envelope-container">
+      <div class="envelope">
+        <div class="envelope-front">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="seal">
+              <i class="fas fa-heart"></i>
+            </div>
+            <div class="address">
+              <div class="to-label">To:</div>
+              <div class="name">My Dearest Kakak</div>
+              <div class="prompt">Open with love</div>
+            </div>
+          </div>
+        </div>
+        <div class="envelope-back"></div>
+      </div>
+      
+      <div class="open-instruction">
+        <div class="arrow">
+          <i class="fas fa-hand-point-up"></i>
+        </div>
+        <p class="instruction-text">Tap the envelope to open</p>
+      </div>
+      
+      <div class="envelope-message">
+        <h2>Kakak! Open Here!</h2>
+        <p>A special message awaits you inside</p>
+        <div class="heart-beat">
+          <i class="fas fa-heart"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Letter Content (Hidden Initially) -->
+  <main class="container letter-screen">
+    <div class="letter fade-in">
+      <!-- Heart animation at the top -->
+      <div class="heart-pulse">
+        <i class="fas fa-heart"></i>
+      </div>
+      
+      <p class="greeting">Hey Kakak,</p>
+
+      <p>
+        I don't always say this out loud,<br>
+        but I hope you truly know how strong you are.
+      </p>
+
+      <p>
+        You carry so much quietly,<br>
+        like the sky holding its weight without ever asking to be seen.<br>
+        Even on days when you're tired,<br>
+        you still find a way to show up for everyone else.
+        
+        <!-- Small heart beside the paragraph -->
+        <span class="inline-heart"><i class="fas fa-heart"></i></span>
+      </p>
+
+      <p>
+        Thank you for being the best sister I could ever ask for.<br>
+        Thank you for taking care of Isha,<br>
+        and for giving me a place to stay during these six months of internship.<br>
+        You became my shelter in a season when I needed one most.
+      </p>
+
+      <p>
+        I'm sorry if I've ever been troublesome,<br>
+        or if I made you angry without realising it.<br>
+        If I ever felt heavy,<br>
+        thank you for holding that weight with patience and love.
+      </p>
+
+      <p>
+        Thank you for the little things too —<br>
+        for shopping for food,<br>
+        for making sure I'm okay,<br>
+        for caring in ways that feel as natural as breathing.
+        
+        <!-- Small heart beside the paragraph -->
+        <span class="inline-heart"><i class="fas fa-heart"></i></span>
+      </p>
+
+      <p>
+        If today feels heavy,<br>
+        please remember this —<br>
+        even the strongest pillars are allowed to rest.<br>
+        You don't have to be strong all the time.
+      </p>
+
+      <p>
+        I pray that you will always be blessed with sustenance,<br>
+        in this world and in the hereafter,<br>
+        like rain that comes at the right time,<br>
+        soft, steady, and enough.
+      </p>
+
+      <p class="closing">
+        I'm proud of you,<br>
+        more than you'll ever realise.
+        
+        <!-- Heart animation at the bottom -->
+        <div class="heart-bounce">
+          <i class="fas fa-heart"></i>
+        </div>
+      </p>
+
+      <p class="signature">Always.</p>
+      
+      <!-- Close letter button -->
+      <div class="close-letter-btn">
+        <button id="close-letter">
+          <i class="fas fa-envelope"></i> Back to Envelope
+        </button>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Background Music Player -->
+  <div class="music-player">
+    <audio id="bg-music" loop>
+      <!-- Add your music file here -->
+      <source src="Cinnamon Girl.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    
+    <div class="music-controls">
+      <button id="play-btn" class="music-btn">
+        <i class="fas fa-play"></i>
+      </button>
+      <button id="pause-btn" class="music-btn" style="display: none;">
+        <i class="fas fa-pause"></i>
+      </button>
+      <button id="mute-btn" class="music-btn">
+        <i class="fas fa-volume-up"></i>
+      </button>
+      <div class="volume-slider-container">
+        <input type="range" id="volume-slider" min="0" max="100" value="30">
+      </div>
+    </div>
+    
+    <div class="music-info">
+      <span class="music-text">Background Music</span>
+    </div>
+  </div>
+  
+  <!-- Clickable heart at the bottom -->
+  <div class="love-button">
+    <div class="heart-click">
+      <i class="fas fa-heart"></i>
+    </div>
+    <span class="love-text">For my sister</span>
+  </div>
+  
+  <!-- JavaScript -->
+  <script src="caca1.js"></script>
+</body>
+</html>

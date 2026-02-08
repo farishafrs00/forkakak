@@ -1,0 +1,729 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f5f1;
+  background-image: radial-gradient(#f1d4d4 2px, transparent 2px);
+  background-size: 40px 40px;
+  font-family: 'Playfair Display', serif;
+  color: #4a3f35;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Envelope Screen Styles */
+.envelope-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f5f1 0%, #f1e6e6 100%);
+  z-index: 2000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.envelope-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.envelope-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.envelope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 500px;
+  padding: 20px;
+}
+
+/* Envelope Styling */
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope-front, .envelope-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.envelope-front {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.envelope-flap {
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-bottom: 80px solid #ffcdd2;
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  transition: transform 0.8s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  transform-origin: top;
+}
+
+.envelope-body {
+  flex: 1;
+  background: #fff;
+  margin-top: 80px;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+.seal {
+  position: absolute;
+  top: -25px;
+  width: 50px;
+  height: 50px;
+  background: #ff6b8b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(255, 107, 139, 0.3);
+  animation: sealPulse 2s infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.address {
+  text-align: center;
+  padding: 10px;
+}
+
+.to-label {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.name {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #4a3f35;
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.prompt {
+  font-size: 1rem;
+  color: #ff6b8b;
+  font-style: italic;
+}
+
+.envelope-back {
+  background: #fff5f5;
+  transform: rotate(180deg);
+}
+
+/* Open Instruction */
+.open-instruction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: floatInstruction 3s ease-in-out infinite;
+}
+
+@keyframes floatInstruction {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.arrow {
+  font-size: 2.5rem;
+  color: #ff6b8b;
+}
+
+.instruction-text {
+  font-size: 1.2rem;
+  color: #4a3f35;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Envelope Message */
+.envelope-message {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  max-width: 400px;
+  animation: messageAppear 1.5s ease-out;
+}
+
+@keyframes messageAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.envelope-message h2 {
+  font-size: 2.2rem;
+  color: #e91e63;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.envelope-message p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.heart-beat {
+  font-size: 2rem;
+  color: #ff4081;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+
+/* Letter Screen (Hidden Initially) */
+.letter-screen {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.letter-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Rest of your existing styles... */
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 90vh;
+}
+
+.letter {
+  max-width: 650px;
+  text-align: center;
+  line-height: 1.9;
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.letter p {
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+}
+
+.greeting {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.closing {
+  margin-top: 30px;
+}
+
+.signature {
+  margin-top: 20px;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Close letter button */
+.close-letter-btn {
+  margin-top: 40px;
+  margin: center;
+}
+
+#close-letter {
+  background: #ff6b8b;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 139, 0.3);
+}
+
+#close-letter:hover {
+  background: #e91e63;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+}
+
+/* Heart animations */
+
+/* Main heart at the top with pulsing effect */
+.heart-pulse {
+  font-size: 2rem;
+  color: #e91e63;
+  margin-bottom: 25px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Inline hearts beside paragraphs */
+.inline-heart {
+  display: inline-block;
+  margin-left: 8px;
+  color: #ff6b8b;
+  font-size: 1rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Heart at the bottom with bouncing effect */
+.heart-bounce {
+  font-size: 1.8rem;
+  color: #e91e63;
+  margin-top: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Floating hearts in the background */
+.floating-hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.floating-hearts .heart {
+  position: absolute;
+  color: rgba(233, 30, 99, 0.2);
+  font-size: 1.2rem;
+  animation: floatAround 15s infinite linear;
+}
+
+/* Different positions for the floating hearts */
+.floating-hearts .heart:nth-child(1) {
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+  font-size: 1.5rem;
+}
+
+.floating-hearts .heart:nth-child(2) {
+  top: 25%;
+  right: 15%;
+  animation-delay: -3s;
+  animation-duration: 18s;
+  font-size: 1rem;
+}
+
+.floating-hearts .heart:nth-child(3) {
+  bottom: 30%;
+  left: 20%;
+  animation-delay: -5s;
+  animation-duration: 20s;
+  font-size: 1.3rem;
+}
+
+.floating-hearts .heart:nth-child(4) {
+  bottom: 20%;
+  right: 25%;
+  animation-delay: -7s;
+  font-size: 0.9rem;
+}
+
+.floating-hearts .heart:nth-child(5) {
+  top: 40%;
+  left: 50%;
+  animation-delay: -10s;
+  animation-duration: 25s;
+  font-size: 1.4rem;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translate(30px, 50px) rotate(90deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(60px, 0) rotate(180deg);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translate(30px, -50px) rotate(270deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+/* Love button at the bottom */
+.love-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.heart-click {
+  font-size: 2rem;
+  color: #ff4081;
+  transition: all 0.3s ease;
+  animation: gentleBeat 3s infinite;
+}
+
+@keyframes gentleBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.love-text {
+  font-size: 0.8rem;
+  color: #4a3f35;
+  margin-top: 5px;
+  opacity: 0.8;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Hover effects */
+.heart-click:hover {
+  transform: scale(1.3);
+  color: #e91e63;
+}
+
+.inline-heart:hover {
+  animation: spin 1s;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* soft fade-in */
+.fade-in {
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Background Music Player Styles */
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.music-player.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-btn {
+  background: #ff6b8b;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  box-shadow: 0 3px 8px rgba(255, 107, 139, 0.3);
+}
+
+.music-btn:hover {
+  background: #e91e63;
+  transform: scale(1.1);
+  box-shadow: 0 5px 12px rgba(233, 30, 99, 0.4);
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+.volume-slider-container {
+  width: 80px;
+}
+
+#volume-slider {
+  width: 100%;
+  height: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #ffcdd2;
+  border-radius: 5px;
+  outline: none;
+}
+
+#volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e91e63;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#volume-slider::-webkit-slider-thumb:hover {
+  background: #c2185b;
+}
+
+.music-info {
+  display: flex;
+  align-items: center;
+}
+
+.music-text {
+  font-size: 0.9rem;
+  color: #4a3f35;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* Music note animation */
+@keyframes musicNote {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+.music-note {
+  position: absolute;
+  color: #ff4081;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1001;
+  animation: musicNote 1.5s ease-out forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .envelope {
+    width: 250px;
+    height: 180px;
+  }
+  
+  .envelope-flap {
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 70px solid #ffcdd2;
+  }
+  
+  .envelope-body {
+    margin-top: 70px;
+  }
+  
+  .envelope-message h2 {
+    font-size: 1.8rem;
+  }
+  
+  .letter {
+    padding: 30px 20px;
+  }
+  
+  .letter p {
+    font-size: 1rem;
+  }
+  
+  .heart-pulse, .heart-bounce {
+    font-size: 1.5rem;
+  }
+  
+  .floating-hearts .heart {
+    font-size: 1rem;
+  }
+  
+  .love-button {
+    bottom: 10px;
+    right: 10px;
+  }
+  
+  .music-player {
+    bottom: 80px;
+    left: 10px;
+    right: 10px;
+    padding: 8px 15px;
+    justify-content: center;
+  }
+  
+  .music-text {
+    display: none;
+  }
+  
+  .volume-slider-container {
+    width: 60px;
+  }
+}
